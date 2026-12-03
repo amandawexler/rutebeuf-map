@@ -113,7 +113,9 @@ async function placeOverParis(imageUrl) {
 let poemMentions = []; // filled in by loadPoemMentions()
 
 async function loadPoemMentions() {
-  const response = await fetch(fullUrl(poemMentionsCsvUrl));
+  // cache: "no-cache" makes the browser check for a newer file every time,
+  // so your edits show up as soon as GitHub Pages has published them
+  const response = await fetch(fullUrl(poemMentionsCsvUrl), { cache: "no-cache" });
   const text = await response.text();
   poemMentions = parseCsv(text);
   for (const row of poemMentions) row.mentions = Number(row.mentions) || 0;

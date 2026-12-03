@@ -77,7 +77,7 @@ async function showPoemText(poemId) {
   poemMeta.append(link);
 
   // Read the text file and turn it into stanzas of numbered lines
-  const response = await fetch(currentPoem.textUrl);
+  const response = await fetch(currentPoem.textUrl, { cache: "no-cache" }); // always check for a newer file
   const stanzas = splitIntoStanzas(await response.text());
 
   poemText.replaceChildren();
