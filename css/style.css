@@ -1,0 +1,265 @@
+/* Make the page fill the whole browser window */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+
+/* The map takes all the space */
+arcgis-map {
+  display: block;
+  height: 100%;
+}
+
+/* The small "Align a historic map" box, bottom-right */
+#align-panel {
+  position: absolute;
+  right: 12px;
+  bottom: 28px;
+  width: 260px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 6px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+}
+
+#align-panel h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+#align-panel label {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+#align-panel select,
+#align-panel button,
+#align-panel textarea {
+  width: 100%;
+  margin-top: 4px;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+#align-panel textarea {
+  font-family: monospace;
+  font-size: 11px;
+}
+
+/* The opacity slider we add inside the layer list */
+.opacity-slider {
+  padding: 6px 12px 10px;
+}
+
+.opacity-slider input {
+  width: 100%;
+}
+
+/* Popup links */
+.order-popup p {
+  margin: 0 0 8px;
+}
+
+.order-popup blockquote {
+  margin: 0 0 8px;
+  padding-left: 8px;
+  border-left: 3px solid #8a6d3b;
+  font-style: italic;
+}
+
+/* The "Poems" filter box */
+#poem-filter {
+  padding: 8px 10px;
+  background: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+}
+
+#poem-filter label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+/* One block per poem inside a popup */
+.order-popup .poem-mention {
+  margin: 10px 0;
+  padding-top: 8px;
+  border-top: 1px solid #ddd;
+}
+
+/* =====================================================================
+   Poem panel (added Dec 2026)
+   ===================================================================== */
+
+/* The page is two columns: the poem panel on the left, the map on the right */
+body {
+  display: flex;
+}
+
+arcgis-map {
+  flex: 1; /* the map takes whatever width is left */
+  min-width: 0;
+}
+
+#poem-panel {
+  width: 360px;
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto; /* scroll the poem, not the page */
+  box-sizing: border-box;
+  padding: 14px 16px 40px;
+  background: #fbf8f1; /* parchment */
+  border-right: 1px solid #d8cfbd;
+  font-size: 14px;
+  color: #2b2418;
+}
+
+#poem-panel h1 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+#poem-panel label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+#poem-panel select {
+  width: 100%;
+  font: inherit;
+  padding: 4px;
+}
+
+#poem-meta,
+.poem-help,
+#poem-status {
+  margin: 8px 0;
+  font-size: 12.5px;
+  color: #5c5242;
+}
+
+#poem-status {
+  font-weight: 600;
+  color: #8a5a00;
+}
+
+.poem-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.poem-buttons button,
+.order-popup .show-lines {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 9px;
+  border: 1px solid #b89b62;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+}
+
+/* One stanza */
+.stanza {
+  margin: 18px 0;
+}
+
+.stanza h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #8a7a5c;
+}
+
+/* The place-name buttons above a stanza */
+.place-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.place-chip {
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  border: 1px solid #d62728;
+  border-radius: 999px;
+  background: white;
+  color: #a31d1e;
+  cursor: pointer;
+}
+
+.place-chip.selected {
+  background: #ffb000; /* same amber as highlightColor in config.js */
+  border-color: #b07a00;
+  color: #2b2418;
+}
+
+/* One line of verse: number on the left, text on the right */
+.verse {
+  display: flex;
+  gap: 10px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+}
+
+.line-number {
+  width: 2.2em;
+  flex-shrink: 0;
+  text-align: right;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  line-height: 21px;
+  color: #a89a80;
+}
+
+/* Lines that name a place: underlined and clickable */
+.verse.cited {
+  cursor: pointer;
+}
+
+.verse.cited .line-text {
+  text-decoration: underline dotted #d62728;
+  text-underline-offset: 3px;
+}
+
+.verse.cited:hover,
+.verse.cited:focus {
+  background: #f3ead6;
+  outline: none;
+}
+
+/* Lines of the place(s) you clicked */
+.verse.selected {
+  background: #ffe7a8;
+}
+
+.verse.selected .line-number {
+  color: #8a5a00;
+  font-weight: 700;
+}
+
+/* On a phone: poem on top, map underneath */
+@media (max-width: 700px) {
+  body {
+    flex-direction: column;
+  }
+  #poem-panel {
+    width: 100%;
+    height: 42%;
+    border-right: none;
+    border-bottom: 1px solid #d8cfbd;
+  }
+  #align-panel {
+    display: none; /* aligning maps is a desktop job */
+  }
+}

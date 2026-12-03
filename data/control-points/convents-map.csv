@@ -1,0 +1,15 @@
+landmark,image_x,image_y,longitude,latitude,error_with_current_fit_m
+Medieval Louvre (west part of the Cour Carrée),205,530,2.3376,48.8603,31
+"Tour de la Tournelle (Pont de la Tournelle, left bank)",850,1100,2.3553,48.8502,61
+The Bastille (west side of Place de la Bastille),1290,935,2.369,48.8532,55
+Tour de Nesle (west pavilion of the Institut de France),198,685,2.3367,48.8577,46
+Priory of Saint-Martin-des-Champs (Musée des Arts et Métiers),850,220,2.3553,48.8667,51
+Enclos du Temple (Square du Temple),1070,300,2.3605,48.8648,55
+Abbey of Saint-Victor (Jussieu campus),830,1330,2.356,48.846,19
+Abbey of Sainte-Geneviève (Lycée Henri-IV),540,1320,2.3478,48.8462,35
+Collège des Bernardins,700,1150,2.353,48.8494,82
+"Cordeliers convent (refectory, rue de l’École-de-Médecine)",315,1055,2.34,48.8506,74
+Mathurins convent (rue du Sommerard),455,1065,2.3446,48.8503,38
+Grands-Augustins (quai des Grands-Augustins),305,810,2.3408,48.8551,32
+Abbey of Saint-Germain-des-Prés,70,840,2.3343,48.8541,59
+Célestins (boulevard Henri-IV),1110,1010,2.363,48.8515,48

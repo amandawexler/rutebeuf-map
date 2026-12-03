@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Basic page settings -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rutebeuf's Paris: the religious orders</title>
+
+    <!-- 1. Your ArcGIS access token (API key). This MUST come before the SDK script below. -->
+    <script>
+      var esriConfig = {
+        apiKey: "PASTE_YOUR_API_KEY_HERE"
+      };
+    </script>
+
+    <!-- 2. The ArcGIS Maps SDK for JavaScript (version 5.1), loaded from Esri's CDN -->
+    <link rel="stylesheet" href="https://js.arcgis.com/5.1/esri/themes/light/main.css" />
+    <script type="module" src="https://js.arcgis.com/5.1/"></script>
+
+    <!-- 3. Our own styles -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- 4a. The poem panel (left side). poems.js fills it in. -->
+    <aside id="poem-panel">
+      <h1>Rutebeuf's Paris</h1>
+      <label for="poem-text-select">Read the poem</label>
+      <select id="poem-text-select"></select>
+      <p id="poem-meta"></p>
+      <p class="poem-help">
+        Click an underlined line, or a place name above a stanza, to highlight it on the map.
+      </p>
+      <div class="poem-buttons">
+        <button id="poem-highlight-all" type="button">Highlight every place in this poem</button>
+        <button id="poem-clear" type="button" hidden>Clear</button>
+      </div>
+      <p id="poem-status" aria-live="polite"></p>
+      <div id="poem-text"></div>
+    </aside>
+
+    <!-- 4b. The map. center is "longitude, latitude" (Île de la Cité); zoom 15 is neighbourhood scale -->
+    <arcgis-map center="2.3470, 48.8540" zoom="15">
+      <!-- The poem filter: show only the places named in one poem -->
+      <div id="poem-filter" slot="top-left">
+        <label for="poem-select">Show places named in</label>
+        <select id="poem-select">
+          <option value="all">All poems</option>
+        </select>
+      </div>
+
+      <!-- Map controls, placed in the map's corners with slot="..." -->
+      <arcgis-zoom slot="top-left"></arcgis-zoom>
+      <arcgis-home slot="top-left"></arcgis-home>
+      <arcgis-scale-bar slot="bottom-left" unit="metric"></arcgis-scale-bar>
+
+      <!-- The legend: what each colour and dot size means.
+           (app.js opens it, and the layer list, on screens wider than a phone) -->
+      <arcgis-expand slot="top-left" expand-tooltip="Legend">
+        <arcgis-legend></arcgis-legend>
+      </arcgis-expand>
+
+      <!-- The layer list: checkboxes to turn layers on/off, plus our opacity sliders -->
+      <arcgis-expand slot="top-right" expand-tooltip="Layers">
+        <arcgis-layer-list drag-enabled show-heading heading-level="2" label="Layers"></arcgis-layer-list>
+      </arcgis-expand>
+    </arcgis-map>
+
+    <!-- 5. The "Align a map" panel, used to move/scale/rotate a historic map by hand -->
+    <aside id="align-panel">
+      <h2>Align a historic map</h2>
+      <label for="align-select">Map to align</label>
+      <select id="align-select"></select>
+
+      <label for="align-tool">Tool</label>
+      <select id="align-tool">
+        <option value="transform">Move, scale and rotate</option>
+        <option value="reshape">Drag individual corners</option>
+      </select>
+
+      <button id="align-start" type="button">Start aligning</button>
+      <button id="align-export" type="button" disabled>Show alignment code</button>
+      <textarea id="align-output" rows="8" readonly
+        placeholder="When you are happy with the position, click 'Show alignment code' and paste the result into js/config.js"></textarea>
+    </aside>
+
+    <!-- 6. Our own code. type="module" lets us use "await" at the top level. -->
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

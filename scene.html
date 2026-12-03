@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rutebeuf's Paris in 3D</title>
+
+    <!-- Same API key as index.html -->
+    <script>
+      var esriConfig = {
+        apiKey: "PASTE_YOUR_API_KEY_HERE"
+      };
+    </script>
+
+    <link rel="stylesheet" href="https://js.arcgis.com/5.1/esri/themes/light/main.css" />
+    <script type="module" src="https://js.arcgis.com/5.1/"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      arcgis-scene { display: block; height: 100%; }
+      #back { position: absolute; left: 60px; top: 15px; padding: 6px 10px; background: white; border-radius: 4px; }
+    </style>
+  </head>
+
+  <body>
+    <!-- A 3D view, looking down at the Île de la Cité from the south -->
+    <arcgis-scene camera-position="2.3480, 48.8440, 1200" camera-tilt="65" camera-heading="0">
+      <arcgis-zoom slot="top-left"></arcgis-zoom>
+      <arcgis-navigation-toggle slot="top-left"></arcgis-navigation-toggle>
+      <arcgis-expand slot="top-right" expanded expand-tooltip="Layers">
+        <arcgis-layer-list label="Layers"></arcgis-layer-list>
+      </arcgis-expand>
+    </arcgis-scene>
+
+    <a id="back" href="index.html">← Back to the 2D map</a>
+
+    <script type="module" src="js/scene.js"></script>
+  </body>
+</html>
